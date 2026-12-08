@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-display), var(--font-geist-sans), sans-serif;
+  --color-ink: #e9ebff;
+  --color-dim: #9aa0c8;
+  --color-faint: #666c94;
+  --color-void: #030308;
+  --color-line: rgba(150, 160, 255, 0.14);
+  --color-accent: #8b6cff;
+  --color-cyan: #5ad7ff;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  background: #030308;
+  color: #e9ebff;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(139, 108, 255, 0.45);
+}
+
+/* In the components layer so Tailwind utilities (fixed, absolute, padding) can override these. */
+@layer components {
+/* Glass surfaces. The gradient border is a mask trick so it stays 1px. */
+.glass {
+  position: relative;
+  background: linear-gradient(160deg, rgba(22, 24, 46, 0.72), rgba(9, 10, 22, 0.62));
+  /* Only the standard property: with both, the build keeps just the prefixed one and Chrome ignores it. */
+  backdrop-filter: blur(22px) saturate(140%);
+  border-radius: 22px;
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(150deg, rgba(170, 160, 255, 0.38), rgba(120, 140, 255, 0.06) 38%, rgba(90, 215, 255, 0.2));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.hud {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #9aa0c8;
+}
+
+.field {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(150, 160, 255, 0.16);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: #e9ebff;
+  outline: none;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    background 0.15s;
+}
+.field::placeholder {
+  color: #666c94;
+}
+.field:focus {
+  border-color: rgba(139, 108, 255, 0.75);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(139, 108, 255, 0.18);
+}
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%239aa0c8' stroke-width='2'%3E%3Cpath d='M2 4l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 28px;
+}
+select.field option {
+  background: #0d0e1c;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(150, 160, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e9ebff;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.2s,
+    transform 0.1s;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(170, 170, 255, 0.4);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #7b5cff, #4f7dff);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 24px -10px rgba(123, 92, 255, 0.9);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8d70ff, #6490ff);
+  box-shadow: 0 10px 30px -8px rgba(123, 92, 255, 1);
+}
+.btn-danger {
+  border-color: rgba(255, 99, 132, 0.4);
+  color: #ff8fa6;
+}
+.btn-danger:hover:not(:disabled) {
+  background: rgba(255, 99, 132, 0.14);
+  border-color: rgba(255, 99, 132, 0.7);
+}
+
+:focus-visible {
+  outline: 2px solid #9d86ff;
+  outline-offset: 2px;
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(150, 160, 255, 0.25) transparent;
+}
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+  }
+}
+@keyframes cipher {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Focus mode: navigation and status chrome recede until you reach for them. */
+main[data-focus] > aside[aria-label="Main navigation"],
+main[data-focus] > header {
+  opacity: 0.4;
+  transition: opacity 0.4s;
+}
+main[data-focus] > aside[aria-label="Main navigation"]:hover,
+main[data-focus] > aside[aria-label="Main navigation"]:focus-within,
+main[data-focus] > header:hover {
+  opacity: 1;
+}
